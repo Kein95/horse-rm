@@ -1,0 +1,32 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+
+# Data & weights are NOT shipped (results-only release; see README)
+# Anchored to repo root so these do NOT match the src/horse_rm/data/ package dir.
+/data/
+/datasets/
+checkpoints/
+ckpts/
+*.pth
+*.pt
+*.ckpt
+*.npy
+*.npz
+
+# Run artifacts
+outputs/
+runs/
+logs/
+wandb/
+
+# Env
+.venv/
+venv/
+.env
+.DS_Store
+
+# Keep the curated results-provenance bundle (lightweight per-fold artifacts; no .npy/.pth)
+!results/provenance/runs/
+!results/provenance/runs/**

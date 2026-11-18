@@ -1,0 +1,38 @@
+{
+  "split": 1,
+  "run_idx": 2,
+  "best_val_acc": 99.09801563439567,
+  "best_epoch": 44,
+  "test_seq_ar": 99.02487562189054,
+  "test_char_ar": 99.818052594172,
+  "test_seq_nar": 98.96517412935323,
+  "test_char_nar": 99.80952380952381,
+  "test_seq_ar_refine": 99.0049751243781,
+  "test_char_ar_refine": 99.81520966595593,
+  "per_attr": {
+    "ar": {
+      "infrared_yes": 97.95348837209302,
+      "infrared_no": 99.31645569620254,
+      "rear_yes": 98.86280264123258,
+      "rear_no": 99.21705089169204
+    },
+    "nar": {
+      "infrared_yes": 98.04651162790698,
+      "infrared_no": 99.21518987341773,
+      "rear_yes": 98.7894350696992,
+      "rear_no": 99.17355371900827
+    },
+    "ar_refine": {
+      "infrared_yes": 97.86046511627907,
+      "infrared_no": 99.31645569620254,
+      "rear_yes": 98.82611885546588,
+      "rear_no": 99.21705089169204
+    }
+  },
+  "per_attr_count": {
+    "infrared_yes": 1075,
+    "infrared_no": 3950,
+    "rear_yes": 2726,
+    "rear_no": 2299
+  }
+}

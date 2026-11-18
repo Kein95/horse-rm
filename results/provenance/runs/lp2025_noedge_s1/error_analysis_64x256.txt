@@ -1,0 +1,35 @@
+Error analysis 64x256  N=17107  (5-fold soft-vote)
+================================================================
+[ar        ] strict=86.98%  dash-stripped=87.34%  char=94.87%
+[nar       ] strict=86.91%  dash-stripped=87.26%  char=94.99%
+[ar_refine ] strict=86.93%  dash-stripped=87.30%  char=94.86%
+
+DETAIL mode=nar  (NG=2239)
+per-length err_rate:
+  L2: 85.7%  (err 36/42)
+  L3: 63.7%  (err 121/190)
+  L4: 69.1%  (err 152/220)
+  L5: 34.6%  (err 253/732)
+  L6: 11.7%  (err 979/8371)
+  L7: 8.5%  (err 636/7490)
+  L8: 100.0%  (err 62/62)
+error type: substitution=1325  length-mismatch=914
+hamming(same-len): {'1': 1011, '2': 164, '3': 47, '4': 22, '5': 23, '6': 58}
+top char confusions (GT->PRED):
+  M->N: 55
+  B->8: 50
+  6->8: 43
+  N->M: 43
+  8->B: 42
+  Y->V: 40
+  5->3: 35
+  M->W: 32
+  H->N: 32
+  X->K: 30
+  0->8: 29
+  H->M: 26
+  W->M: 26
+  K->M: 26
+  8->9: 24
+dash: n=91 ok=0 dash-only-error=59 dropped=89
+annotation noise: GT=NONE 0 | len<=4 452 (ok 143)

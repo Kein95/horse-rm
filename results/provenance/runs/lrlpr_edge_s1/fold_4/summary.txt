@@ -1,0 +1,11 @@
+{
+  "fold": 4,
+  "best_epoch": 28,
+  "best_val_acc": 81.15,
+  "test_seq_ar": 80.1,
+  "test_char_ar": 94.92380952380952,
+  "test_seq_nar": 79.5,
+  "test_char_nar": 94.87142857142857,
+  "test_seq_ar_refine": 80.5,
+  "test_char_ar_refine": 94.98095238095237
+}

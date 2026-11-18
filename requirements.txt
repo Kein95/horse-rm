@@ -1,0 +1,15 @@
+# The 4x degradation-aware augmentation is the dominant accuracy lever. Most of its RNG is
+# Python's stdlib `random` (version-independent); the numpy-driven parts use the legacy
+# np.random global stream, which NumPy keeps bit-stable across the 1.x/2.x boundary. The
+# Canny edge plus a few albumentations transforms are the version-sensitive pieces, so
+# opencv and albumentations are upper-bounded to their tested line (transforms.py needs
+# albumentations 2.x APIs: num_holes_range / quality_range / scale_range / std_range).
+# Paper numbers were produced on Google Colab (cu128) with torch 2.10-2.11 and numpy 2.x
+# (the run-time numpy version was not logged; local dev = numpy 2.4.2). Also smoke-tested
+# down to torch 2.1 / numpy 1.26. numpy is left unbounded (code is numpy-2 clean).
+torch>=2.1
+numpy>=1.24
+opencv-python>=4.8,<5
+albumentations>=2.0,<2.1
+pyyaml>=6.0
+tqdm>=4.65

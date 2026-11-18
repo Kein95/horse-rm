@@ -1,0 +1,27 @@
+Error analysis LPLC 64x256  pooled N=42880 over 10 runs
+================================================================
+[ar        ] seq mean=93.66+-0.26
+[nar       ] seq mean=93.73+-0.27
+[ar_refine ] seq mean=93.45+-0.27
+
+DETAIL mode=nar  pooled_seq_acc=93.73%  NG=2689
+error type: substitution=2689  length-mismatch=0
+hamming(same-len): {'1': 1921, '2': 483, '3': 153, '4': 54, '5': 28, '6': 36, '7': 14}
+top char confusions (GT->PRED):
+  O->Q: 164
+  6->8: 109
+  Q->O: 96
+  M->H: 81
+  5->6: 76
+  H->M: 76
+  D->B: 75
+  0->8: 75
+  O->D: 75
+  8->6: 73
+  8->9: 68
+  D->O: 64
+  5->9: 63
+  Y->V: 61
+  V->Y: 47
+per-legibility (nar, mean across runs): {'Perfect': 98.46, 'Good': 93.77, 'Poor': 79.01}
+anomaly GT (non-len7 or NONE): 0

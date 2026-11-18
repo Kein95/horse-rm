@@ -1,0 +1,45 @@
+# UFPR-VeSV - single-frame, 64x256, 10 official splits (per-split test -> CV mean+/-std).
+# 7-char plates, 36 chars. Annotations carry infrared / rear-view attributes.
+dataset: ufpr
+
+data:
+  type: single
+  dataset: ufpr
+  data_root: data/UFPR-VeSV
+  n_splits: 10
+  img_height: 64
+  img_width: 256
+  hr_height: 64
+  hr_width: 256
+  num_frames: 1
+  use_synthetic: true
+  synthetic: fold3          # db_lighting / blur_fn / challenge_mix
+  use_occlusion: true       # strip occlusion ON
+  charset_extra: ""
+
+model:
+  use_stn: true
+  use_edge: true
+  use_pos_embed: true
+  refine_iters: 2
+  max_len: 7
+
+train:
+  epochs: 50
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  grad_clip: 5.0
+  patience: 15              # early-stop gated until val seq>0
+  ema_decay: 0.99
+  ema_warmup: 10
+  lambda_edge: 0.1
+  warmup_gate: true            # single-frame PLM: early-stop disabled until val seq>0
+  pct_start: 0.1               # one-cycle warmup fraction (single-frame)
+
+folds:
+  n_folds: 10
+
+eval:
+  modes: [ar, nar, ar_refine]
+  ensemble_temp: 1.0           # inert: CV-mean has no cross-fold soft-vote (kept 1.0 for consistency)
+  use_layout: true

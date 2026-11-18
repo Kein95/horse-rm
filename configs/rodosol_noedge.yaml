@@ -1,0 +1,54 @@
+# RodoSol-ALPR edge-OFF arm of the regime map: identical recipe to rodosol.yaml with
+# the structural (edge) prior disabled (encoder takes a 3-channel RGB input). Train with
+# this config to produce the edge-OFF checkpoints (train.py writes checkpoints/rodosol_noedge);
+# the edge-ON arm is rodosol.yaml. Full config (only base.yaml auto-merges, so all the
+# RodoSol-specific keys are re-stated here).
+dataset: rodosol
+
+data:
+  type: single
+  dataset: rodosol
+  data_root: data/RodoSol-ALPR
+  img_height: 64
+  img_width: 256
+  hr_height: 64
+  hr_width: 256
+  num_frames: 1
+  use_synthetic: true
+  synthetic: fold3
+  use_occlusion: true
+  charset_extra: ""
+
+model:
+  use_stn: true
+  use_edge: false              # edge-OFF arm
+  use_pos_embed: true
+  refine_iters: 2
+  max_len: 7
+
+train:
+  epochs: 50
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  grad_clip: 5.0
+  patience: 15
+  ema_decay: 0.99
+  ema_warmup: 10
+  lambda_edge: 0.1
+  warmup_gate: true
+  pct_start: 0.1
+
+folds:
+  n_folds: 3
+
+eval:
+  modes: [ar, nar, ar_refine]
+  ensemble_temp: 1.0
+  use_layout: false
+
+regime:
+  ladder:
+    blur: [9, 13, 19, 25]
+    lowres: [0.7, 0.55, 0.4]
+    glare: [40, 67, 93]
+    occlusion: [0.2, 0.35, 0.5]

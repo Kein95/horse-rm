@@ -1,0 +1,20 @@
+# Edge-off ablation: identical recipe to lrlpr.yaml with the structural (edge)
+# prior disabled (encoder takes a 3-channel RGB input). This is the edge-OFF arm
+# of the regime map; the edge-ON arm is lrlpr.yaml.
+dataset: lrlpr
+
+data:
+  data_root: data/LRLPR-26
+  img_height: 36
+  img_width: 96
+  num_frames: 5
+
+model:
+  use_edge: false
+
+train:
+  epochs: 30
+
+folds:
+  n_folds: 5
+  scheme: scenario_b

@@ -1,0 +1,43 @@
+# Shared recipe defaults (multi-frame). Per-dataset configs override only the
+# axes that differ: input resolution, frame count, charset, epochs, fold scheme.
+seed: 42
+dataset: lrlpr
+
+data:
+  data_root: data/LRLPR-26     # contains train/ and test/
+  img_height: 36
+  img_width: 96
+  num_frames: 5
+  batch_size: 64
+  num_workers: 4
+  use_synthetic: true
+  synthetic: fold3             # db_lighting / blur_fn / challenge_mix
+  use_occlusion: true          # strip occlusion ON (4px, mask-prob 0.2)
+
+model:
+  use_stn: true
+  use_edge: true               # set false for the edge-off regime-map ablation
+  use_pos_embed: false         # multi-frame: SVTRv2 positional embed OFF (single-frame configs override true)
+  refine_iters: 2              # PLM AR+refine = 2 cloze passes
+  max_len: 7
+
+train:
+  epochs: 30
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  grad_clip: 5.0
+  patience: 5
+  ema_decay: 0.99
+  ema_warmup: 5
+  lambda_edge: 0.1
+  warmup_gate: false           # multi-frame counts patience from epoch 1
+  pct_start: 0.3               # one-cycle warmup fraction (multi-frame default)
+
+folds:
+  n_folds: 5
+  scheme: scenario_b           # scenario_b | kfold
+
+eval:
+  modes: [ar, nar, ar_refine]
+  ensemble_temp: 1.0           # plain softmax on every benchmark; reproduces the LRLPR-26 ensemble 82.41 / 82.12 / 82.40 from the per-fold logits
+  use_layout: true

@@ -1,0 +1,14 @@
+HORSE-RM
+Copyright (c) 2026 Kien Ho Trung, Truong-Binh Duong.
+
+This project includes a visual-feature encoder whose architecture is derived
+from OpenOCR (https://github.com/Topdu/OpenOCR), released under the Apache
+License 2.0. The encoder here is re-implemented and trained from scratch with
+random initialization; no pretrained weights from OpenOCR or any other source
+are used. Please refer to the upstream project for its full license terms.
+
+This project also includes a recognition head following the PARSeq decoder
+(Bautista & Atienza, ECCV 2022; reference implementation
+https://github.com/baudm/parseq, released under the Apache License 2.0). It is
+re-implemented from the paper; please refer to the upstream project for its full
+license terms.
